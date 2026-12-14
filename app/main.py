@@ -1,10 +1,18 @@
 from fastapi import FastAPI
 
+from .database import init_db
+from .routes.contracts import router as contracts_router
+
 app = FastAPI(
     title="Contracts API",
     description="AI Powered contracts Analysis using Gemini",
     version="1.0.0",
 )
+
+
+@app.on_event("startup")
+async def startup_event():
+    init_db()  # Initialize the database and create indexes if needed
 
 
 @app.get("/")
@@ -21,3 +29,5 @@ async def root():
             "GET /analysis/contract/{contract_id}": "Retrieve all analysis results for a specific contract by its ID",
         },
     }
+
+app.include_router(contracts_router)

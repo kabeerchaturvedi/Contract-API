@@ -1,14 +1,15 @@
 # Contract-API
 
-A FastAPI starter project for contract analysis. The current API provides a root endpoint and interactive API documentation; contract upload, analysis, and persistence are planned features.
+A FastAPI starter project for contract analysis.
 
 ## Current status
 
 - `GET /` returns API metadata and the planned endpoint list.
 - `GET /docs` opens the interactive Swagger UI.
-- Docker Compose can start a local MongoDB instance.
+- `POST /contracts/upload` accepts PDF and TXT files up to 10 MB, saves them locally, and extracts their text.
+- On startup, the API connects to MongoDB and creates indexes for contract and analysis records.
 
-Contract file uploads, text extraction, Gemini analysis, and MongoDB-backed API routes are not implemented yet.
+MongoDB persistence for uploaded contracts and analysis, and Gemini-powered analysis, are not implemented yet.
 
 ## Requirements
 
@@ -28,10 +29,14 @@ python -m pip install -r requirements.txt
 Start the development server:
 
 ```powershell
-python -m uvicorn app.main:app --reload
+fastapi dev app\main.py
 ```
 
 Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the interactive API documentation.
+
+## Configure MongoDB
+
+The app loads `MONGO_URI` from `app\.env`. Set it to a MongoDB connection string for your local database, including the correct credentials and `authSource=admin` when using the Compose root account. Keep `.env` private; it is excluded from Git. Uploaded files are saved under `uploads/`, which is also excluded from Git.
 
 ## Start MongoDB
 
@@ -42,7 +47,7 @@ $env:MONGO_ROOT_PASSWORD = "choose-a-local-password"
 docker compose up -d
 ```
 
-The database is published on `127.0.0.1:27017` and its data is stored in the `mongodb_data` Docker volume. The API does not connect to MongoDB yet.
+The database is published on `127.0.0.1:27017` and its data is stored in the `mongodb_data` Docker volume.
 
 Stop the database with:
 
