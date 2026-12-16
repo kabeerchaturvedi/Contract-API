@@ -10,7 +10,12 @@ def extract_text_from_txt(file_path):
         file_path (str): The path to the TXT file.
     """
     with open(file_path, "r", encoding="utf-8") as f:
-        return f.read()
+        text = f.read()
+        return {
+            "text": text.strip(),
+            "page_count": "1",
+            "word_count": str(len(text.split())),
+        }
 
 
 def extract_text_from_pdf(file_path):
@@ -24,7 +29,11 @@ def extract_text_from_pdf(file_path):
     text = ""
     for page in reader.pages:
         text += (page.extract_text() or "") + "\n"
-    return text.strip()
+    return {
+        "text": text.strip(),
+        "page_count": str(len(reader.pages)),
+        "word_count": str(len(text.split())),
+    }
 
 
 def extract_text_from_file(file_path):

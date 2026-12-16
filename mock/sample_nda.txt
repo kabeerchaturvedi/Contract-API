@@ -1,0 +1,39 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement (the “Agreement”) is entered into as of [Effective Date] by and between:
+
+Disclosing Party: [Company Name], located at [Address]
+Receiving Party: [Company Name], located at [Address]
+
+1. Purpose
+The parties wish to discuss a potential business relationship (the “Purpose”). In connection with the Purpose, either party may disclose confidential information to the other.
+
+2. Confidential Information
+“Confidential Information” means non-public business, technical, financial, or operational information disclosed by a party, whether orally, visually, electronically, or in writing, that is identified as confidential or should reasonably be understood to be confidential.
+
+3. Obligations
+The receiving party will use Confidential Information only for the Purpose, protect it using reasonable care, and disclose it only to its employees and professional advisers who need to know it and are bound by confidentiality obligations.
+
+4. Exclusions
+Confidential Information does not include information that the receiving party can demonstrate is publicly available through no breach of this Agreement, already known without restriction, independently developed, or rightfully received from a third party.
+
+5. Term and Return
+This Agreement begins on the Effective Date and continues for two (2) years. Confidentiality obligations survive for three (3) years after disclosure. Upon request, the receiving party will return or destroy Confidential Information, except for archival copies retained as required by law.
+
+6. No License; No Warranty
+No intellectual property rights are granted under this Agreement. Confidential Information is provided “as is,” without warranty.
+
+7. General
+This Agreement is the entire understanding between the parties concerning its subject matter and may be amended only in writing signed by both parties. It is governed by the laws of [State/Country], without regard to conflict-of-law rules.
+
+DISCLOSING PARTY
+By: __________________________
+Name: [Name]
+Title: [Title]
+Date: [Date]
+
+RECEIVING PARTY
+By: __________________________
+Name: [Name]
+Title: [Title]
+Date: [Date]

@@ -30,4 +30,5 @@ async def root():
         },
     }
 
+
 app.include_router(contracts_router)
