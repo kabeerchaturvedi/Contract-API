@@ -1,22 +1,14 @@
 # Contract-API
 
-A FastAPI starter project for contract analysis.
-
-## Current status
-
-- `GET /` returns API metadata and the planned endpoint list.
-- `GET /docs` opens the interactive Swagger UI.
-- `POST /contracts/upload` accepts PDF and TXT files up to 10 MB, saves them locally, and extracts their text.
-- On startup, the API connects to MongoDB and creates indexes for contract and analysis records.
-
-MongoDB persistence for uploaded contracts and analysis, and Gemini-powered analysis, are not implemented yet.
+A FastAPI service for uploading PDF and TXT contracts, storing them in MongoDB, and generating contract summaries and risk analysis with Google's Gemini API.
 
 ## Requirements
 
 - Python 3.10 or later
-- Docker Desktop with Docker Compose
+- Docker Desktop with Docker Compose (for the included MongoDB setup)
+- A Gemini API key
 
-## Run the API
+## Setup
 
 From the repository root, create and activate a virtual environment, then install the dependencies:
 
@@ -26,38 +18,51 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Start the development server:
+Create `app\.env` with your MongoDB connection string and Gemini API key:
 
-```powershell
-fastapi dev app\main.py
+```dotenv
+MONGO_URI=mongodb://root:your-local-password@localhost:27017/mydb?authSource=admin
+GEMINI_API_KEY=your-gemini-api-key
 ```
 
-Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the interactive API documentation.
-
-## Configure MongoDB
-
-The app loads `MONGO_URI` from `app\.env`. Set it to a MongoDB connection string for your local database, including the correct credentials and `authSource=admin` when using the Compose root account. Keep `.env` private; it is excluded from Git. Uploaded files are saved under `uploads/`, which is also excluded from Git.
+`GOOGLE_AI_API_KEY` is also accepted as an alternative to `GEMINI_API_KEY`. Keep this file private; environment files are excluded from Git.
 
 ## Start MongoDB
 
-Set a local MongoDB root password in the current PowerShell session, then start the database:
+In PowerShell, set a local root password and start the included MongoDB container:
 
 ```powershell
-$env:MONGO_ROOT_PASSWORD = "choose-a-local-password"
+$env:MONGO_ROOT_PASSWORD = "your-local-password"
 docker compose up -d
 ```
 
-The database is published on `127.0.0.1:27017` and its data is stored in the `mongodb_data` Docker volume.
-
-Stop the database with:
+MongoDB is published on `127.0.0.1:27017`; its data is stored in the `mongodb_data` Docker volume. Stop it with:
 
 ```powershell
 docker compose down
 ```
 
-## Planned capabilities
+## Run the API
 
-- Upload PDF and TXT contracts.
-- Extract document text.
-- Analyze contracts with Gemini and return key clauses, risk flags, risk level, and recommendations.
-- Store contracts and analysis results in MongoDB.
+Start the development server from the repository root:
+
+```powershell
+fastapi dev app\main.py
+```
+
+The interactive Swagger UI is available at <http://127.0.0.1:8000/docs>.
+
+## API endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/` | API metadata and endpoint list |
+| `POST` | `/contracts/upload` | Upload and extract text from a PDF or TXT file (up to 10 MB) |
+| `GET` | `/contracts/` | List uploaded contracts |
+| `GET` | `/contracts/{contract_id}` | Retrieve one contract |
+| `POST` | `/analysis/analyze/{contract_id}` | Analyze a contract with Gemini and store the result |
+| `GET` | `/analysis/` | List all analyses |
+| `GET` | `/analysis/{analysis_id}` | Retrieve one analysis |
+| `GET` | `/analysis/contract/{contract_id}` | List analyses for a contract |
+
+Uploaded files are stored under `uploads/`, which is excluded from Git. On startup, the app connects to MongoDB and creates the required indexes.
